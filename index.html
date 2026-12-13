@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memorial pisos vinílicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE documento acadêmico para ler e apresentar: claro, ordenado, conclusão primeiro
+   IDEA um mostruário de amostras de piso: cada etapa do processo é uma régua de madeira
+   PICTURE a matriz conceitos × diretrizes, mostrando que só juntos os três cobrem tudo
+   COLOUR branco, tinta quase preta, campo de carvalho claro, cobalto para "atende melhor"
+   TYPE Archivo 800 + Archivo
+   LAYOUT título e conclusão em cima, matriz larga embaixo; seções em bandas alternadas; celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14110e);--ink:light-dark(#1b1815,#f3ede6);--mute:light-dark(#5e564d,#b5aa9d);--oak:light-dark(#c69a6b,#8a6644);--oakbg:light-dark(#f3e9dd,#221b15);--line:light-dark(#e2d8cc,#3a3129);--card:light-dark(#fff,#1c1713);--acc:light-dark(#2346d8,#7d96ff);--accbg:light-dark(#e6ebff,#1d2550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--acc)}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.oak{background:var(--oakbg)}
+.mute{color:var(--mute)}.small{font-size:14px}.nw{white-space:nowrap}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.5}
+.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;max-width:none}
+.toc a{flex:none;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{background:var(--oakbg)}
+.plank{height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--oak) 0 180px,color-mix(in srgb,var(--oak) 72%,#000) 180px 182px,color-mix(in srgb,var(--oak) 88%,#fff) 182px 330px,color-mix(in srgb,var(--oak) 72%,#000) 330px 332px);margin-bottom:22px;max-width:220px}
+.mx{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.mx>div{padding:12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.mx>.h{font-weight:700;font-size:14px;background:var(--oakbg);flex-direction:column;gap:2px}
+.mx>.h small{font-weight:500;color:var(--mute);font-size:13px}
+.mx>.d{justify-content:flex-start;text-align:left;font-size:15px}.mx>.d b{margin-right:8px;flex:none}
+.mx>.all{background:color-mix(in srgb,var(--accbg) 55%,var(--card))}
+.mx>div:nth-last-child(-n+5){border-bottom:0}
+.dot{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;font-size:14px;font-weight:700}
+.dot.b{background:var(--acc);color:#fff}
+.dot.w{border:2px dashed var(--mute);color:var(--mute)}
+.dot.n{border:1.5px solid var(--line)}
+.dot.ok{background:var(--ink);color:var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:14px;align-items:center}.key span{display:inline-flex;gap:8px;align-items:center}.key .dot{width:20px;height:20px;border-radius:5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.find{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.units{display:flex;gap:4px;padding-top:3px}.units i{width:16px;height:22px;border-radius:3px;background:var(--line)}.units i.on{background:var(--oak)}
+.units.q i{background:transparent;border:1.5px dashed var(--line)}
+.find b{display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.steps b{display:block;font-size:22px;letter-spacing:-.02em}
+.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.dir .card b.id{display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 8px;font-size:14px;margin-bottom:8px}
+.dir .from{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.con{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.con .card{display:flex;flex-direction:column;gap:10px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.flow span{background:var(--oakbg);padding:4px 10px;border-radius:8px}.flow em{font-style:normal;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.tags .dot{width:auto;height:auto;padding:3px 8px;border-radius:6px;font-size:13px}
+figure{margin:0 0 28px}figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.wf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,3vw,36px);align-items:center;padding-block:18px;border-top:1px solid var(--line)}
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gap .card{border-left:4px solid var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.btn:focus-visible,.toc a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.two,.wf{grid-template-columns:minmax(0,1fr)}.con,.gap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mx{grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,.8fr))}.mx>div{padding:10px 4px;font-size:13px}.mx>.d{font-size:13px;flex-direction:column;align-items:flex-start;gap:2px}.mx>.d span{display:none}.dot{width:24px;height:24px;font-size:12px}.mx>.h small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Seções"><div class="in"><a href="#topo">Resumo</a><a href="#briefing">Briefing</a><a href="#pesquisa">Pesquisa</a><a href="#concorrentes">Concorrentes</a><a href="#diretrizes">Diretrizes</a><a href="#conceitos">Conceitos</a><a href="#sketches">Wireframes</a><a href="#conclusao">Conclusão</a></div></nav>
+
+<header class="band oak" id="topo"><div class="in">
+<div class="plank" aria-hidden="true"></div>
+<h1>Memorial do briefing: site de pisos vinílicos</h1>
+<p class="mute">Rafael Pereira e Bruno Henrique Nogueira · Metodologia do Design · FURB</p>
+<p class="lead">A pesquisa mostrou que escolher piso vinílico vai além da aparência: as pessoas querem entender o produto, comparar opções, ver o custo total e ter segurança antes de comprar. Daí saíram cinco diretrizes e três conceitos. <b>Nenhum conceito atende às cinco diretrizes sozinho, mas juntos cobrem todas.</b></p>
+<div class="mx" id="mx" role="table" aria-label="Diretrizes atendidas por cada conceito"></div>
+<div class="key"><span><i class="dot b">✓</i> atende melhor</span><span><i class="dot w">–</i> atende pior</span><span><i class="dot n"></i> não destacado</span><span><i class="dot ok">✓</i> coberto por pelo menos um conceito</span></div>
+</div></header>
+
+<section class="band" id="briefing"><div class="in two">
+<div><h2>O briefing pede um site que apresente a marca e venda online</h2>
+<p>A empresa é nova no mercado de pisos vinílicos. Ainda não tem presença digital nem um portfólio organizado.</p>
+<p>O site deve transmitir <b>qualidade, organização e confiança</b> e mostrar modelos, cores, padrões e características técnicas de forma fácil de entender. A estrutura também precisa receber novos produtos com o tempo sem perder a organização.</p>
+<h3>Escopo</h3><div class="chips"><span>Identidade visual</span><span>Página inicial</span><span>Catálogo</span><span>Páginas de cada piso</span><span>Sistema de filtros</span><span>Carrinho</span><span>Área de contato</span></div></div>
+<div class="card" style="background:var(--oakbg);border:0"><h3>Público</h3>
+<p><b>25 a 55 anos, classes B e C</b>, construindo, reformando ou decorando um ambiente.</p>
+<p>Também <b>arquitetos, designers de interiores</b> e outros profissionais da área.</p>
+<p style="margin:0">Buscam praticidade, variedade, qualidade e bom preço, e costumam pesquisar bastante antes de decidir.</p></div>
+</div></section>
+
+<section class="band oak" id="pesquisa"><div class="in">
+<h2>A pesquisa usou quatro frentes, organizadas por afinidade</h2>
+<div class="steps" style="margin:18px 0 28px">
+<div><b>4</b>respostas no questionário online</div><div><b>1</b>entrevista semiestruturada, com Claudia Dias, vendedora</div><div><b>5</b>sites concorrentes analisados</div><div><b>Afinidade</b>observação das navegações nesses sites e agrupamento dos achados</div></div>
+<div class="two">
+<div><h3>O que o público respondeu</h3>
+<p class="mute small">Com quatro respostas, os resultados são tratados como pistas para o projeto, e não como números que representam todos os consumidores.</p>
+<div id="finds"></div></div>
+<div><h3>Também apareceu</h3>
+<div class="find"><div class="units q" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>Confiança</b>Avaliações de outros clientes foram o que mais transmitiu confiança numa loja virtual, seguidas de informações claras, preços e condições de pagamento.</div></div>
+<div class="find"><div class="units q" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>Conforto e praticidade</b>Na entrevista, o interesse pelo vinílico veio da praticidade no dia a dia e do conforto térmico e acústico.</div></div>
+<div class="find"><div class="units q" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>Percepção de custo</b>Claudia recomenda o piso vinílico, mas acredita que ele é mais caro que o porcelanato. Ela também citou muitas informações vagas na internet.</div></div>
+</div></div></div></section>
+
+<section class="band" id="concorrentes"><div class="in">
+<h2>Os concorrentes têm variedade e filtros, mas deixam três lacunas</h2>
+<div class="chips" style="margin-bottom:18px"><span>Bersan Revestimentos</span><span>Telhanorte</span><span>MP Guerra Pisos</span><span>Elevato</span><span>Leroy Merlin</span></div>
+<div class="two" style="margin-bottom:22px"><div><h3>O que funciona</h3><p>Boa variedade de produtos, filtros e informações como preço por m², dimensões e quantidade por caixa. Alguns separam os pisos por tipo de instalação (clicado, colado, autocolante), o que facilita a busca.</p></div>
+<div><h3>O que atrapalha</h3><p>O excesso de filtros e de termos técnicos em alguns sites confunde quem ainda não conhece o assunto.</p></div></div>
+<div class="gap"><div class="card"><h3>Sem comparação</h3><p class="mute" style="margin:0">Não há comparação direta entre modelos.</p></div><div class="card"><h3>Sem cálculo</h3><p class="mute" style="margin:0">Não há ajuda para calcular a quantidade de piso de cada ambiente.</p></div><div class="card"><h3>Técnico demais</h3><p class="mute" style="margin:0">As informações técnicas poderiam ser explicadas de forma mais simples.</p></div></div>
+</div></section>
+
+<section class="band oak" id="diretrizes"><div class="in">
+<h2>Cinco diretrizes, todas pensando no celular primeiro</h2>
+<p class="mute">Cada diretriz responde a um achado da pesquisa.</p>
+<div class="dir" id="dirs"></div></div></section>
+
+<section class="band" id="conceitos"><div class="in">
+<h2>Três conceitos, cada um com um princípio diferente</h2>
+<p class="mute">Para cada conceito foi pensada a navegação principal no celular até o carrinho ou o contato.</p>
+<div class="con" id="cons"></div></div></section>
+
+<section class="band oak" id="sketches"><div class="in">
+<h2>Os wireframes mostram o caminho até o carrinho</h2>
+<p class="mute">Telas principais de cada conceito na versão celular. O material completo está no board do grupo no Miro.</p>
+<div id="wfs"></div>
+<a class="btn" href="https://miro.com/welcomeonboard/K0tFYk5ONDBPR0xvV0JWQXJXTktqS0RISlZUL3MxajFBYS9qdlpmbnUvVUQydkVNQ3lCc3ZkSHpreEs4NjFGbWpHT0ZnNFhFcklDOE0zYXRvdjc2NmowVGc5bjdSbTFGRkVNb1ViQU5ra1JacmRTQW5OSEtkckFyd0NCV3hKaEhhWWluRVAxeXRuUUgwWDl3Mk1qRGVRPT0hdjE=?share_link_id=337049688834">Abrir conceitos e sketches no Miro</a>
+</div></section>
+
+<section class="band" id="conclusao"><div class="in two">
+<div><h2>Cada conceito tem um ponto forte para a evolução do projeto</h2>
+<p>A escolha guiada orienta quem não conhece pisos. O comparador ajuda quem já tem uma ideia a decidir e a planejar a compra. O showroom virtual reduz a insegurança de comprar sem ver o piso.</p>
+<p>Como nenhum deles resolve as cinco diretrizes sozinho e juntos cobrem todas, o próximo passo é aproveitar o ponto forte de cada um na evolução do site.</p></div>
+<div class="card" style="background:var(--oakbg);border:0"><h3>Em uma frase</h3><p class="lead" style="margin:0">As pessoas querem entender o piso, comparar, ver o custo total e confiar que ele vai funcionar no seu ambiente.</p></div>
+</div></section>
+
+<footer class="band"><div class="in small">Memorial do briefing · Rafael Pereira e Bruno Henrique Nogueira · Metodologia do Design · FURB</div></footer>
+
+<script>
+{
+const D=[
+{id:'D1',t:'Ajudar quem não sabe o que procura',d:'Guiar a escolha de quem não conhece pisos vinílicos, sem exigir conhecimento técnico.',f:'3 de 4 tiveram dificuldade de entender o produto'},
+{id:'D2',t:'Informação clara e acessível',d:'Explicar as características técnicas com palavras simples e deixar o preço por m² e o valor da caixa sempre visíveis.',f:'Preço por m² foi a informação mais buscada'},
+{id:'D3',t:'Facilitar a comparação',d:'Permitir colocar modelos lado a lado e entender as diferenças entre eles.',f:'Nenhum concorrente compara modelos'},
+{id:'D4',t:'Segurança antes da compra',d:'Mostrar o piso instalado, com fotos reais e avaliações de clientes, para reduzir a insegurança de comprar sem ver.',f:'Não ver o piso foi a principal preocupação'},
+{id:'D5',t:'Planejar a compra',d:'Ajudar a calcular a quantidade necessária e o custo total, evitando dúvidas e erros no pedido.',f:'Metade já errou o cálculo da quantidade'}];
+const C=[
+{k:'A',n:'Escolha guiada',p:'Um assistente pergunta sobre ambiente, uso e orçamento por m² e recomenda alguns pisos.',para:'Quem não sabe o que procura e se perde com muitas opções.',flow:['Perguntas','Recomendados','Produto','Carrinho'],b:['D1','D2'],w:['D3','D5'],why:'Não oferece comparação nem ajuda com o cálculo.'},
+{k:'B',n:'Comparar com clareza',p:'Catálogo com comparador que coloca modelos lado a lado e calcula metragem e custo total.',para:'Quem já tem uma ideia e precisa decidir com segurança.',flow:['Catálogo','Comparador','Produto com calculadora','Carrinho'],b:['D2','D3','D5'],w:['D1','D4'],why:'Não orienta iniciantes nem mostra o piso aplicado.'},
+{k:'C',n:'Ver antes de comprar',p:'Showroom virtual com ambientes reais, simulação e avaliações para ver o piso antes de comprar.',para:'Quem tem medo de comprar sem ver o piso pessoalmente.',flow:['Ambientes','Piso instalado','Simulação','Carrinho ou contato'],b:['D1','D4'],w:['D3','D5'],why:'Não ajuda na comparação nem no planejamento da quantidade.'}];
+const F=[[3,'Celular em primeiro lugar','Pesquisam produtos pelo celular, então o site precisa funcionar bem nele.'],[3,'Dificuldade em entender o produto','Têm dificuldade de entender as características e a qualidade do piso.'],[3,'Preço por metro quadrado','É a informação que mais querem encontrar fácil.'],[3,'Insegurança por não ver o piso','Principal preocupação ao comprar online.'],[2,'Cálculo da quantidade','Já tiveram dificuldade em calcular quanto piso comprar.']];
+const mx=document.getElementById('mx');
+let h=`<div class="h" role="columnheader">Diretriz</div>`+C.map(c=>`<div class="h" role="columnheader">${c.k}<small>${c.n}</small></div>`).join('')+`<div class="h all" role="columnheader">Juntos</div>`;
+h+=D.map(d=>`<div class="d" role="rowheader"><b>${d.id}</b><span>${d.t}</span></div>`+C.map(c=>{const b=c.b.includes(d.id),w=c.w.includes(d.id);return `<div role="cell" aria-label="${c.n}: ${b?'atende melhor':w?'atende pior':'não destacado'}"><i class="dot ${b?'b':w?'w':'n'}">${b?'✓':w?'–':''}</i></div>`}).join('')+`<div class="all" role="cell" aria-label="coberto"><i class="dot ok">✓</i></div>`).join('');
+mx.innerHTML=h;
+document.getElementById('finds').innerHTML=F.map(([n,t,d])=>`<div class="find"><div class="units" role="img" aria-label="${n} de 4"><i class="${n>0?'on':''}"></i><i class="${n>1?'on':''}"></i><i class="${n>2?'on':''}"></i><i class="${n>3?'on':''}"></i></div><div><b>${t} <span class="mute nw" style="font-weight:500">${n} de 4</span></b>${d}</div></div>`).join('');
+document.getElementById('dirs').innerHTML=D.map(d=>`<div class="card"><b class="id">${d.id}</b><h3>${d.t}</h3><p style="margin:0">${d.d}</p><div class="from">Da pesquisa: ${d.f}</div></div>`).join('');
+const tg=(a,cls)=>a.map(x=>`<i class="dot ${cls}">${x}</i>`).join('');
+document.getElementById('cons').innerHTML=C.map(c=>`<article class="card"><h3 style="margin:0">Conceito ${c.k} · ${c.n}</h3><p style="margin:0">${c.p}</p><p class="mute small" style="margin:0">Para: ${c.para}</p><div class="flow">${c.flow.map(s=>`<span>${s}</span>`).join('<em>→</em>')}</div><div class="tags"><span class="nw">Atende melhor</span>${tg(c.b,'b')}</div><div class="tags"><span class="nw">Atende pior</span>${tg(c.w,'w')}</div><p class="mute small" style="margin:0">${c.why}</p></article>`).join('');
+const W=[['a','O fluxo começa com perguntas: qual ambiente, como vai usar e orçamento por m². Depois aparecem os pisos recomendados, cada um com uma frase curta sobre suas vantagens e o preço por m². A página do produto traz foto do piso instalado, benefícios, preço e valor da caixa.'],['b','O catálogo tem filtros de tipo, preço e cor, e permite marcar pisos para comparar. No comparador, dois modelos ficam lado a lado: preço por m², encaixe, ruído, espessura e valor da caixa. No produto, uma calculadora usa a área e uma margem de perda para mostrar quantas caixas comprar e o total.'],['c','Começa com a escolha de um ambiente: sala, quarto, cozinha ou escritório. A pessoa vê o piso instalado, com nota e avaliações, e pode simular o piso na foto do próprio ambiente. Dali troca de piso, pede amostra ou segue para o carrinho ou o contato.']];
+document.getElementById('wfs').innerHTML=W.map(([k,t],i)=>`<div class="wf"><div><h3>Conceito ${C[i].k} · ${C[i].n}</h3><p style="margin:0">${t}</p></div><figure style="margin:0"><img src="wf-${k}.png" alt="Wireframes do conceito ${C[i].k}, versão celular" width="${[650,645,625][i]}" height="416"><figcaption>Wireframes do conceito ${C[i].k}, versão celular</figcaption></figure></div>`).join('');
+}
+</script>
+</body>
+</html>
